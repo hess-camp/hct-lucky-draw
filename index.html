@@ -203,22 +203,87 @@ select{font-size:20px;font-weight:700;padding:.35em .9em;border:3px solid #e89ab
       <circle id="knob" cx="429" cy="725" r="16" fill="#2f3339" stroke="#1b1e22" stroke-width="3"/><circle cx="424" cy="720" r="4.5" fill="#8d939c"/></g>
      <circle cx="385" cy="725" r="52" fill="transparent"/>
     </g>
-    <g id="mas" style="pointer-events:none;filter:drop-shadow(0 6px 5px rgba(120,40,70,.22))">
-     <g id="farArm">
-      <path id="faO1" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="faO2" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="faY1" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="faY2" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
-      <g id="faHand"></g>
+    <defs>
+     <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeee0"/><stop offset="1" stop-color="#ffd6bc"/></linearGradient>
+     <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87049"/><stop offset="1" stop-color="#76492c"/></linearGradient>
+     <linearGradient id="shirtG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3e9f8"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f6"/></linearGradient>
+     <linearGradient id="shortsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40559a"/><stop offset="1" stop-color="#27386f"/></linearGradient>
+     <clipPath id="slvClip"><path d="M-14 -30 Q-32 0 -14 30 Q10 36 36 27 Q47 0 36 -27 Q10 -36 -14 -30Z"/></clipPath>
+    </defs>
+    <g id="mas" style="pointer-events:none;filter:drop-shadow(0 6px 5px rgba(120,40,70,.2))">
+     <!-- legs / socks / shoes -->
+     <g stroke="#6a4030" stroke-width="4" stroke-linejoin="round">
+      <rect x="224" y="780" width="30" height="76" rx="12" fill="url(#skinG)"/><rect x="270" y="780" width="30" height="76" rx="12" fill="url(#skinG)"/>
+      <rect x="222" y="822" width="34" height="34" rx="10" fill="#fff"/><rect x="268" y="822" width="34" height="34" rx="10" fill="#fff"/>
+      <rect x="223" y="829" width="32" height="6" fill="#27386f" stroke="none"/><rect x="269" y="829" width="32" height="6" fill="#27386f" stroke="none"/>
+      <path d="M200 862 Q198 842 226 844 L258 846 Q272 850 270 862 Q268 872 250 872 L216 872 Q202 872 200 862Z" fill="#fff"/>
+      <path d="M254 862 Q252 842 280 844 L312 846 Q326 850 324 862 Q322 872 304 872 L270 872 Q256 872 254 862Z" fill="#fff"/>
      </g>
+     <path d="M204 866 Q210 852 232 852" fill="none" stroke="#ffb3cb" stroke-width="6" stroke-linecap="round"/>
+     <path d="M258 866 Q264 852 286 852" fill="none" stroke="#ffb3cb" stroke-width="6" stroke-linecap="round"/>
+     <path d="M202 868 H268 M256 868 H322" stroke="#d9dff0" stroke-width="3"/>
+     <!-- shorts -->
+     <path d="M206 734 L318 734 L326 794 Q304 802 278 796 L262 772 L246 796 Q220 802 198 794 Z" fill="url(#shortsG)" stroke="#6a4030" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M262 742 V772" stroke="#1d2b5a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+     <path d="M214 752 Q232 760 250 752" fill="none" stroke="#5a70b8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+     <!-- neck -->
+     <rect x="246" y="596" width="32" height="34" rx="12" fill="#ffdcc4" stroke="#6a4030" stroke-width="4"/>
+     <!-- torso -->
+     <path d="M200 646 Q202 614 236 610 L288 610 Q322 614 324 646 L318 744 Q262 758 206 744 Z" fill="url(#shirtG)" stroke="#6a4030" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M236 610 L262 640 L288 610" fill="#ffdcc4" stroke="#6a4030" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M232 604 L262 634 L252 658 L222 624 Z" fill="#26376e" stroke="#6a4030" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M292 604 L262 634 L272 658 L302 624 Z" fill="#26376e" stroke="#6a4030" stroke-width="3.5" stroke-linejoin="round"/>
+     <path d="M262 640 V690" stroke="#c7cfe6" stroke-width="3.5" stroke-linecap="round"/>
+     <circle cx="262" cy="656" r="3.4" fill="#aab4d4"/><circle cx="262" cy="676" r="3.4" fill="#aab4d4"/>
+     <path d="M212 670 h26 v18 q0 14 -13 19 q-13 -5 -13 -19 z" fill="#26376e" stroke="#e8b430" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M225 677 l3 6.5 7 .8 -5.2 4.6 1.6 7 -6.4 -3.7 -6.4 3.7 1.6 -7 -5.2 -4.6 7 -.8z" fill="#ffd84d"/>
+     <!-- far arm (raised, cheering) -->
+     <g id="farArm">
+      <path id="faO1" fill="none" stroke="#6a4030" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faO2" fill="none" stroke="#6a4030" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faY1" fill="none" stroke="#ffe3cf" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faY2" fill="none" stroke="#ffe3cf" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="faHand"></g>
+      <g id="faSleeve"></g>
+     </g>
+     <!-- head -->
+     <g id="head">
+      <g id="hairBack">
+       <g fill="#6a4030" stroke="#6a4030" stroke-width="9" stroke-linejoin="round"><circle cx="168" cy="500" r="30"/><circle cx="164" cy="462" r="34"/><circle cx="182" cy="426" r="38"/><circle cx="218" cy="402" r="40"/><circle cx="262" cy="394" r="42"/><circle cx="306" cy="402" r="40"/><circle cx="342" cy="426" r="38"/><circle cx="360" cy="462" r="34"/><circle cx="356" cy="500" r="30"/></g>
+       <g fill="url(#hairG)"><circle cx="168" cy="500" r="30"/><circle cx="164" cy="462" r="34"/><circle cx="182" cy="426" r="38"/><circle cx="218" cy="402" r="40"/><circle cx="262" cy="394" r="42"/><circle cx="306" cy="402" r="40"/><circle cx="342" cy="426" r="38"/><circle cx="360" cy="462" r="34"/><circle cx="356" cy="500" r="30"/></g>
+      </g>
+      <ellipse cx="172" cy="538" rx="12" ry="15" fill="#ffd9c0" stroke="#6a4030" stroke-width="4"/><ellipse cx="352" cy="538" rx="12" ry="15" fill="#ffd9c0" stroke="#6a4030" stroke-width="4"/>
+      <ellipse cx="262" cy="522" rx="93" ry="86" fill="url(#skinG)" stroke="#6a4030" stroke-width="4"/>
+      <ellipse cx="206" cy="560" rx="19" ry="11" fill="#ff93b0" opacity=".62"/><ellipse cx="318" cy="560" rx="19" ry="11" fill="#ff93b0" opacity=".62" id="blushR"/>
+      <path d="M206 536 Q224 512 242 536" fill="none" stroke="#5a3426" stroke-width="6" stroke-linecap="round"/>
+      <path d="M282 536 Q300 512 318 536" fill="none" stroke="#5a3426" stroke-width="6" stroke-linecap="round"/>
+      <path d="M254 552 Q262 558 270 552" fill="none" stroke="#e0a58a" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="mouth">
+       <path d="M232 566 Q262 622 292 566 Q262 576 232 566 Z" fill="#b2404a" stroke="#6a4030" stroke-width="4" stroke-linejoin="round"/>
+       <path d="M240 569 Q262 576 284 569 Q262 584 240 569Z" fill="#fff"/>
+       <ellipse cx="262" cy="595" rx="14" ry="8" fill="#ff8a9c"/>
+      </g>
+      <g id="hairFront">
+       <g fill="#6a4030" stroke="#6a4030" stroke-width="9" stroke-linejoin="round">
+        <path d="M168 498 C158 438 196 398 262 396 C328 398 366 438 356 498 C350 484 344 472 336 490 C330 466 318 452 308 484 C300 458 284 450 274 482 C266 456 250 452 242 484 C234 464 218 464 212 492 C206 480 194 480 186 502 C180 502 172 500 168 498 Z"/>
+       </g>
+       <g fill="url(#hairG)">
+        <path d="M168 498 C158 438 196 398 262 396 C328 398 366 438 356 498 C350 484 344 472 336 490 C330 466 318 452 308 484 C300 458 284 450 274 482 C266 456 250 452 242 484 C234 464 218 464 212 492 C206 480 194 480 186 502 C180 502 172 500 168 498 Z"/>
+       </g>
+       <path d="M200 440 Q222 418 252 418 M286 424 Q312 426 330 448 M224 466 Q236 454 250 462" fill="none" stroke="#c48a60" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+       <path id="ahoge" d="M262 372 Q244 346 266 338 Q282 334 280 350" fill="none" stroke="#6a4030" stroke-width="11" stroke-linecap="round"/>
+       <path d="M262 372 Q244 346 266 338 Q282 334 280 350" fill="none" stroke="#a87049" stroke-width="5" stroke-linecap="round"/>
+      </g>
+     </g>
+     <!-- near arm (cranks) -->
      <g id="nearArm">
-      <path id="naO1" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="naO2" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="naY1" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="naY2" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naO1" fill="none" stroke="#6a4030" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naO2" fill="none" stroke="#6a4030" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naY1" fill="none" stroke="#ffe3cf" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naY2" fill="none" stroke="#ffe3cf" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="naSleeve"></g>
       <g id="naHand"></g>
      </g>
-     <image id="body" href="assets/hess-mascot-body.png" x="30" y="438" width="375.84" height="432"/>
     </g>
    </svg>
   </div>
@@ -438,40 +503,53 @@ var last=0;
 function loop(t){var dt=Math.min(.033,(t-last)/1000||.016);last=t;step(dt/2);step(dt/2);draw();if(typeof placeMascot==="function")placeMascot(performance.now());requestAnimationFrame(loop)}
 requestAnimationFrame(function(t){last=t;for(var k=0;k<120;k++)step(1/60);loop(t)});
 
-/* ---------- crank + mascot arms ---------- */
+/* ---------- crank + character arms ---------- */
 var HUB={x:385,y:725},CR=44,ang=0,exc=0,lastAng=0,lastT=0;
-var MAS={sx:322,sy:680,L1:60,L2:68,fx:136,fy:637,fL1:48,fL2:56,px:246,py:866};
-var HAND_SVG='<g class="hs"><ellipse cx="9" cy="-17" rx="11" ry="7.5" transform="rotate(-25 9 -17)" fill="#ffe100" stroke="#080404" stroke-width="5.5"/>'+
- '<circle cx="2" cy="0" r="21" fill="#ffe100" stroke="#080404" stroke-width="5.5"/>'+
- '<path d="M12 -12 Q19 -4 12 5 M7 -15 Q14 -10 11 -4" fill="none" stroke="#080404" stroke-width="3.2" stroke-linecap="round"/>'+
- '<ellipse cx="8" cy="-17" rx="8" ry="4.5" transform="rotate(-25 9 -17)" fill="#ffe100"/></g>';
-$("naHand").innerHTML=HAND_SVG;$("faHand").innerHTML=HAND_SVG;
-[["na",34,29],["fa",32,27]].forEach(function(q){
- var id=q[0];["O1","Y1"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[1]+13:q[1]))});
- ["O2","Y2"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[2]+13:q[2]))});
+var MAS={sx:322,sy:638,L1:68,L2:90,fx:202,fy:640,fL1:52,fL2:62,px:262,py:866};
+var HAND_SVG='<g class="hs"><ellipse cx="9" cy="-15" rx="9.5" ry="6.5" transform="rotate(-25 9 -15)" fill="#ffe3cf" stroke="#6a4030" stroke-width="4"/>'+
+ '<circle cx="2" cy="0" r="19" fill="#ffe3cf" stroke="#6a4030" stroke-width="4"/>'+
+ '<path d="M11 -9 Q17 -3 11 5 M7 -12 Q12 -8 10 -3" fill="none" stroke="#e0a58a" stroke-width="2.6" stroke-linecap="round"/>'+
+ '<ellipse cx="9" cy="-15" rx="6" ry="3.4" transform="rotate(-25 9 -15)" fill="#ffe3cf"/></g>';
+var SLV_D="M-14 -30 Q-32 0 -14 30 Q10 36 36 27 Q47 0 36 -27 Q10 -36 -14 -30Z";
+var SLEEVE_SVG='<path d="'+SLV_D+'" fill="url(#shirtG)"/>'+
+ '<rect x="24" y="-34" width="26" height="68" fill="#26376e" clip-path="url(#slvClip)"/>'+
+ '<path d="M24 -30 Q28 0 24 30" fill="none" stroke="#6a4030" stroke-width="2.5"/>'+
+ '<path d="'+SLV_D+'" fill="none" stroke="#6a4030" stroke-width="4" stroke-linejoin="round"/>';
+$("naHand").innerHTML=HAND_SVG;$("faHand").innerHTML=HAND_SVG;$("naSleeve").innerHTML=SLEEVE_SVG;$("faSleeve").innerHTML=SLEEVE_SVG;
+[["na",26,24],["fa",24,22]].forEach(function(q){
+ var id=q[0];["O1","Y1"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[1]+9:q[1]))});
+ ["O2","Y2"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[2]+9:q[2]))});
 });
 function ik(sx,sy,tx,ty,L1,L2,side){
  var dx=tx-sx,dy=ty-sy,d=Math.sqrt(dx*dx+dy*dy)||.001,lo=Math.abs(L1-L2)+.5,hi=L1+L2-.5,dd=Math.min(hi,Math.max(lo,d));
  var phi=Math.atan2(dy,dx),a=(L1*L1-L2*L2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,L1*L1-a*a));
  var ex=sx+a*Math.cos(phi)-side*h*Math.sin(phi),ey=sy+a*Math.sin(phi)+side*h*Math.cos(phi);
  var hx=sx+dd*Math.cos(phi),hy=sy+dd*Math.sin(phi);
- return{ex:ex,ey:ey,hx:hx,hy:hy,fa:Math.atan2(hy-ey,hx-ex)*180/Math.PI,reach:d}}
+ return{ex:ex,ey:ey,hx:hx,hy:hy,fa:Math.atan2(hy-ey,hx-ex)*180/Math.PI,ua:Math.atan2(ey-sy,ex-sx)*180/Math.PI,reach:d}}
 function drawArm(id,sx,sy,r){
  var d1="M"+sx.toFixed(1)+" "+sy.toFixed(1)+" L"+r.ex.toFixed(1)+" "+r.ey.toFixed(1),d2="M"+r.ex.toFixed(1)+" "+r.ey.toFixed(1)+" L"+r.hx.toFixed(1)+" "+r.hy.toFixed(1);
  $(id+"O1").setAttribute("d",d1);$(id+"Y1").setAttribute("d",d1);$(id+"O2").setAttribute("d",d2);$(id+"Y2").setAttribute("d",d2);
- $(id+"Hand").setAttribute("transform","translate("+r.hx.toFixed(1)+" "+r.hy.toFixed(1)+") rotate("+r.fa.toFixed(1)+")")}
+ $(id+"Hand").setAttribute("transform","translate("+r.hx.toFixed(1)+" "+r.hy.toFixed(1)+") rotate("+r.fa.toFixed(1)+")");
+ $(id+"Sleeve").setAttribute("transform","translate("+sx+" "+sy+") rotate("+r.ua.toFixed(1)+")")}
 function placeMascot(now){
  var th=ang*Math.PI/180;
  var dA=Math.abs(ang-lastAng),dt=Math.max(1,now-lastT);lastAng=ang;lastT=now;
  var spd=Math.min(1,dA/Math.max(1,dt/16.7)/6);exc+=(spd-exc)*.18;if(dt>200)exc=spd;
- var idleBob=2.4*Math.sin(now/430),idleLean=.8*Math.sin(now/950);
- var bob=(1-exc)*idleBob+exc*(-6*(.5+.5*Math.sin(th-1.1))),lean=(1-exc)*idleLean+exc*(3*Math.sin(th));
+ var idleBob=2.2*Math.sin(now/430),idleLean=.7*Math.sin(now/950);
+ var bob=(1-exc)*idleBob+exc*(-6*(.5+.5*Math.sin(th-1.1))),lean=(1-exc)*idleLean+exc*(2.6*Math.sin(th));
  $("mas").setAttribute("transform","translate(0 "+bob.toFixed(2)+") rotate("+lean.toFixed(2)+" "+MAS.px+" "+MAS.py+")");
- /* knob in world coords -> mascot-local coords (inverse of the lean/bob transform) */
+ /* head tilt, smile bounce, blush pulse, hair tuft */
+ var tilt=(1-exc)*2.2*Math.sin(now/620)+exc*5*Math.sin(th+.6);
+ $("head").setAttribute("transform","rotate("+tilt.toFixed(2)+" 262 612)");
+ var ms=1+(.07+.14*exc)*Math.sin(now/(210-80*exc));
+ $("mouth").setAttribute("transform","translate(262 566) scale("+(1+.04*exc*Math.sin(now/150)).toFixed(3)+" "+ms.toFixed(3)+") translate(-262 -566)");
+ $("blushR").setAttribute("opacity",(.62+.14*Math.sin(now/340)).toFixed(2));
+ $("ahoge").setAttribute("transform","rotate("+(5*Math.sin(now/300+1)*(.5+exc)).toFixed(2)+" 262 372)");
+ /* knob in world coords -> character-local coords (inverse of the lean/bob transform) */
  var kx=HUB.x+CR*Math.cos(th),ky=HUB.y+CR*Math.sin(th)-bob,c=Math.cos(-lean*Math.PI/180),sn=Math.sin(-lean*Math.PI/180);
  var lx=MAS.px+(kx-MAS.px)*c-(ky-MAS.py)*sn,ly=MAS.py+(kx-MAS.px)*sn+(ky-MAS.py)*c;
  drawArm("na",MAS.sx,MAS.sy,ik(MAS.sx,MAS.sy,lx,ly,MAS.L1,MAS.L2,1));
- var wv=(-125+(14+10*exc)*Math.sin(now/(260-90*exc)))*Math.PI/180,rl=84+8*exc;
+ var wv=(-148+(12+16*exc)*Math.sin(now/(300-130*exc))-exc*26)*Math.PI/180,rl=96+8*exc;
  drawArm("fa",MAS.fx,MAS.fy,ik(MAS.fx,MAS.fy,MAS.fx+rl*Math.cos(wv),MAS.fy+rl*Math.sin(wv),MAS.fL1,MAS.fL2,-1));
 }
 function setCrank(a){ang=a;$("crankbar").setAttribute("transform","rotate("+a+" 385 725)");placeMascot(performance.now())}
