@@ -26,15 +26,6 @@ button,select{font-family:inherit;color:var(--ink)}
 .scene svg.fg{pointer-events:none}
 #crank{pointer-events:auto;cursor:pointer}
 #globe{position:absolute;left:35.5%;top:24.444%;width:41%;aspect-ratio:1;border-radius:50%}
-.mascot{position:absolute;left:1.5%;bottom:7%;height:48%;width:auto;z-index:4;pointer-events:none;
- transform-origin:50% 100%;animation:idleBounce 1.35s ease-in-out infinite;
- filter:drop-shadow(0 10px 8px rgba(80,30,50,.22))}
-.mascot.hop{animation:mascotHop .32s ease-in-out infinite}
-@keyframes idleBounce{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-9px) rotate(1.8deg)}}
-@keyframes mascotHop{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}
- 25%{transform:translateY(-20px) rotate(6deg) scale(1.05)}
- 50%{transform:translateY(-3px) rotate(-5deg) scale(1.02)}
- 75%{transform:translateY(-16px) rotate(7deg) scale(1.05)}}
 .tsign{position:absolute;left:81.5%;top:80.6%;width:15%;height:6.6%;display:flex;align-items:center;justify-content:center;
  font-weight:700;font-size:max(18px,1.9cqw);color:#fff6e0;background:linear-gradient(#c98f55,#a9733d);border:3px solid #7a4e24;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap}
 .roll{position:absolute;width:9%;aspect-ratio:1;left:51.5%;top:82.2%;pointer-events:none;z-index:5}
@@ -139,7 +130,6 @@ select{font-size:20px;font-weight:700;padding:.35em .9em;border:3px solid #e89ab
 <div class="stage">
  <div class="scene-col">
   <div class="scene" id="scene">
-   <img class="mascot" id="mascot" src="assets/hess-mascot.png" alt="">
    <!-- back layer -->
    <svg class="bg" viewBox="0 0 1000 900" aria-hidden="true">
     <defs>
@@ -209,9 +199,26 @@ select{font-size:20px;font-weight:700;padding:.35em .9em;border:3px solid #e89ab
     <g id="crank" style="pointer-events:auto" role="button" aria-label="crank">
      <circle cx="385" cy="725" r="34" fill="#4a4f57" stroke="#2b2f35" stroke-width="5"/>
      <circle cx="385" cy="725" r="14" fill="#9aa0a9"/>
-     <g id="crankbar"><line x1="385" y1="725" x2="440" y2="725" stroke="#3b3f46" stroke-width="14" stroke-linecap="round"/>
-      <circle cx="440" cy="725" r="17" fill="#2f3339" stroke="#1b1e22" stroke-width="3"/><circle cx="434" cy="719" r="5" fill="#8d939c"/></g>
+     <g id="crankbar"><line x1="385" y1="725" x2="429" y2="725" stroke="#3b3f46" stroke-width="14" stroke-linecap="round"/>
+      <circle id="knob" cx="429" cy="725" r="16" fill="#2f3339" stroke="#1b1e22" stroke-width="3"/><circle cx="424" cy="720" r="4.5" fill="#8d939c"/></g>
      <circle cx="385" cy="725" r="52" fill="transparent"/>
+    </g>
+    <g id="mas" style="pointer-events:none;filter:drop-shadow(0 6px 5px rgba(120,40,70,.22))">
+     <g id="farArm">
+      <path id="faO1" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faO2" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faY1" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="faY2" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="faHand"></g>
+     </g>
+     <g id="nearArm">
+      <path id="naO1" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naO2" fill="none" stroke="#080404" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naY1" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="naY2" fill="none" stroke="#ffe100" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="naHand"></g>
+     </g>
+     <image id="body" href="assets/hess-mascot-body.png" x="30" y="438" width="375.84" height="432"/>
     </g>
    </svg>
   </div>
@@ -428,12 +435,46 @@ function draw(){
 }
 function shade(h){var n=parseInt(h.slice(1),16),r=(n>>16)*.55,g=(n>>8&255)*.55,b=(n&255)*.55;return"rgb("+(r|0)+","+(g|0)+","+(b|0)+")"}
 var last=0;
-function loop(t){var dt=Math.min(.033,(t-last)/1000||.016);last=t;step(dt/2);step(dt/2);draw();requestAnimationFrame(loop)}
+function loop(t){var dt=Math.min(.033,(t-last)/1000||.016);last=t;step(dt/2);step(dt/2);draw();if(typeof placeMascot==="function")placeMascot(performance.now());requestAnimationFrame(loop)}
 requestAnimationFrame(function(t){last=t;for(var k=0;k<120;k++)step(1/60);loop(t)});
 
-/* ---------- crank ---------- */
-var ang=0;
-function setCrank(a){ang=a;$("crankbar").setAttribute("transform","rotate("+a+" 385 725)")}
+/* ---------- crank + mascot arms ---------- */
+var HUB={x:385,y:725},CR=44,ang=0,exc=0,lastAng=0,lastT=0;
+var MAS={sx:322,sy:680,L1:60,L2:68,fx:136,fy:637,fL1:48,fL2:56,px:246,py:866};
+var HAND_SVG='<g class="hs"><ellipse cx="9" cy="-17" rx="11" ry="7.5" transform="rotate(-25 9 -17)" fill="#ffe100" stroke="#080404" stroke-width="5.5"/>'+
+ '<circle cx="2" cy="0" r="21" fill="#ffe100" stroke="#080404" stroke-width="5.5"/>'+
+ '<path d="M12 -12 Q19 -4 12 5 M7 -15 Q14 -10 11 -4" fill="none" stroke="#080404" stroke-width="3.2" stroke-linecap="round"/>'+
+ '<ellipse cx="8" cy="-17" rx="8" ry="4.5" transform="rotate(-25 9 -17)" fill="#ffe100"/></g>';
+$("naHand").innerHTML=HAND_SVG;$("faHand").innerHTML=HAND_SVG;
+[["na",34,29],["fa",32,27]].forEach(function(q){
+ var id=q[0];["O1","Y1"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[1]+13:q[1]))});
+ ["O2","Y2"].forEach(function(k){$(id+k).setAttribute("stroke-width",(k[0]==="O"?q[2]+13:q[2]))});
+});
+function ik(sx,sy,tx,ty,L1,L2,side){
+ var dx=tx-sx,dy=ty-sy,d=Math.sqrt(dx*dx+dy*dy)||.001,lo=Math.abs(L1-L2)+.5,hi=L1+L2-.5,dd=Math.min(hi,Math.max(lo,d));
+ var phi=Math.atan2(dy,dx),a=(L1*L1-L2*L2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,L1*L1-a*a));
+ var ex=sx+a*Math.cos(phi)-side*h*Math.sin(phi),ey=sy+a*Math.sin(phi)+side*h*Math.cos(phi);
+ var hx=sx+dd*Math.cos(phi),hy=sy+dd*Math.sin(phi);
+ return{ex:ex,ey:ey,hx:hx,hy:hy,fa:Math.atan2(hy-ey,hx-ex)*180/Math.PI,reach:d}}
+function drawArm(id,sx,sy,r){
+ var d1="M"+sx.toFixed(1)+" "+sy.toFixed(1)+" L"+r.ex.toFixed(1)+" "+r.ey.toFixed(1),d2="M"+r.ex.toFixed(1)+" "+r.ey.toFixed(1)+" L"+r.hx.toFixed(1)+" "+r.hy.toFixed(1);
+ $(id+"O1").setAttribute("d",d1);$(id+"Y1").setAttribute("d",d1);$(id+"O2").setAttribute("d",d2);$(id+"Y2").setAttribute("d",d2);
+ $(id+"Hand").setAttribute("transform","translate("+r.hx.toFixed(1)+" "+r.hy.toFixed(1)+") rotate("+r.fa.toFixed(1)+")")}
+function placeMascot(now){
+ var th=ang*Math.PI/180;
+ var dA=Math.abs(ang-lastAng),dt=Math.max(1,now-lastT);lastAng=ang;lastT=now;
+ var spd=Math.min(1,dA/Math.max(1,dt/16.7)/6);exc+=(spd-exc)*.18;if(dt>200)exc=spd;
+ var idleBob=2.4*Math.sin(now/430),idleLean=.8*Math.sin(now/950);
+ var bob=(1-exc)*idleBob+exc*(-6*(.5+.5*Math.sin(th-1.1))),lean=(1-exc)*idleLean+exc*(3*Math.sin(th));
+ $("mas").setAttribute("transform","translate(0 "+bob.toFixed(2)+") rotate("+lean.toFixed(2)+" "+MAS.px+" "+MAS.py+")");
+ /* knob in world coords -> mascot-local coords (inverse of the lean/bob transform) */
+ var kx=HUB.x+CR*Math.cos(th),ky=HUB.y+CR*Math.sin(th)-bob,c=Math.cos(-lean*Math.PI/180),sn=Math.sin(-lean*Math.PI/180);
+ var lx=MAS.px+(kx-MAS.px)*c-(ky-MAS.py)*sn,ly=MAS.py+(kx-MAS.px)*sn+(ky-MAS.py)*c;
+ drawArm("na",MAS.sx,MAS.sy,ik(MAS.sx,MAS.sy,lx,ly,MAS.L1,MAS.L2,1));
+ var wv=(-125+(14+10*exc)*Math.sin(now/(260-90*exc)))*Math.PI/180,rl=84+8*exc;
+ drawArm("fa",MAS.fx,MAS.fy,ik(MAS.fx,MAS.fy,MAS.fx+rl*Math.cos(wv),MAS.fy+rl*Math.sin(wv),MAS.fL1,MAS.fL2,-1));
+}
+function setCrank(a){ang=a;$("crankbar").setAttribute("transform","rotate("+a+" 385 725)");placeMascot(performance.now())}
 setCrank(0);
 function spinCrank(ms,turns){var t0=performance.now(),a0=ang;(function f(t){var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setCrank(a0+360*turns*e);if(k<1)requestAnimationFrame(f)})(t0)}
 $("crank").addEventListener("click",function(){doDraw()});
@@ -484,10 +525,10 @@ function doDraw(){
  var win=[];for(var k=0;k<n;k++){win.push(p.splice(rnd(p.length),1)[0])}
  var now=Date.now();
  win.forEach(function(w){state.drawn.push({name:w.name,branch:w.branch,region:w.region,t:now})});save();
- var scene=$("scene"),mascot=$("mascot");
- scene.classList.add("shake");mascot.classList.add("hop");shakeK=1;spinCrank(1800,3);sRattle(1.8);bgmSetMode("roll");
+ var scene=$("scene");
+ scene.classList.add("shake");shakeK=1;spinCrank(1800,3);sRattle(1.8);bgmSetMode("roll");
  sleep(1800).then(function(){scene.classList.remove("shake");shakeK=.15;return sleep(120)}).then(function(){shakeK=0;return rollOut(win,0)}).then(function(){
-  return sleep(500)}).then(function(){mascot.classList.remove("hop");showWinners(win);busy=false;render();
+  return sleep(500)}).then(function(){showWinners(win);busy=false;render();
   $("rolls").innerHTML=""});
 }
 function rollOut(win,i){
@@ -568,7 +609,7 @@ function cfLoop(){cc.clearRect(0,0,cf.width,cf.height);
 function stopConf(){parts=[];}
 
 render();
-window.__lucky={state:function(){return state},people:PEOPLE.length,audio:function(){return{ac:AC?AC.state:null,bgmOn:!!state.bgm,bgmRunning:!!bgmTimer,bgmStarted:!!bgmStarted,mode:bgmMode,currentTime:AC?AC.currentTime:0,gain:bgmGain?bgmGain.gain.value:0}}};
+window.__lucky={state:function(){return state},people:PEOPLE.length,setAngle:function(a){setCrank(a)},audio:function(){return{ac:AC?AC.state:null,bgmOn:!!state.bgm,bgmRunning:!!bgmTimer,bgmStarted:!!bgmStarted,mode:bgmMode,currentTime:AC?AC.currentTime:0,gain:bgmGain?bgmGain.gain.value:0}}};
 })();
 </script>
 </body>
