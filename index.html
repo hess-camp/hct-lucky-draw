@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%274.5%27 fill=%27%23ff8fb8%27/%3E%3C/svg%3E">
-<title>Lucky Draw 抽籤系統</title>
+<title>人算不如系統算</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+TC:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -175,7 +175,7 @@ select{font-size:20px;font-weight:700;padding:.35em .9em;border:3px solid #e89ab
     <ellipse cx="530" cy="214" rx="46" ry="9" fill="#fff" opacity=".35"/>
     <circle cx="560" cy="192" r="20" fill="url(#redv)" stroke="#8f1c1c" stroke-width="5"/>
     <!-- cloud sign -->
-    <g id="cloud">
+    <g id="cloud" transform="translate(560 0) scale(1.45 1) translate(-560 0)">
      <g fill="#fff6dc" stroke="#f0d28a" stroke-width="12" stroke-linejoin="round">
       <circle cx="400" cy="130" r="42"/><circle cx="465" cy="108" r="50"/><circle cx="560" cy="96" r="56"/><circle cx="655" cy="108" r="50"/><circle cx="720" cy="130" r="42"/>
       <rect x="400" y="110" width="320" height="62" rx="31"/>
@@ -184,14 +184,16 @@ select{font-size:20px;font-weight:700;padding:.35em .9em;border:3px solid #e89ab
       <circle cx="400" cy="130" r="42"/><circle cx="465" cy="108" r="50"/><circle cx="560" cy="96" r="56"/><circle cx="655" cy="108" r="50"/><circle cx="720" cy="130" r="42"/>
       <rect x="400" y="110" width="320" height="62" rx="31"/>
      </g>
-     <text x="560" y="148" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="62" fill="#1b2a5c">Lucky Draw</text>
+    </g>
+    <g id="cloudDeco">
+     <text x="560" y="146" text-anchor="middle" font-family="Zen Maru Gothic,M PLUS Rounded 1c,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" font-weight="900" font-size="64" fill="#1b2a5c">人算不如系統算</text>
      <path d="M530 50 L534 16 L548 34 L560 10 L572 34 L586 16 L590 50 Z" fill="url(#gold)" stroke="#c98a0a" stroke-width="3" stroke-linejoin="round"/>
      <circle cx="534" cy="14" r="4" fill="#ffd54a"/><circle cx="560" cy="8" r="4" fill="#ffd54a"/><circle cx="586" cy="14" r="4" fill="#ffd54a"/>
      <g fill="url(#gold)" stroke="#c98a0a" stroke-width="2.5" stroke-linejoin="round">
-      <path id="st" d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(440 52)"/>
-      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(690 50) scale(.8)"/>
-      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(370 96) scale(.55)"/>
-      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(752 92) scale(.6)"/>
+      <path id="st" d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(340 52)"/>
+      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(780 50) scale(.8)"/>
+      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(222 96) scale(.55)"/>
+      <path d="M0-20 L6-6 L21-6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21-6 L-6-6Z" transform="translate(878 92) scale(.6)"/>
      </g>
     </g>
    </svg>
